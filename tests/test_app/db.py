@@ -4,8 +4,8 @@ import json
 from pydantic_core import to_jsonable_python
 from sqlalchemy.ext.asyncio import AsyncSession, create_async_engine
 
-from app.database.models.base import BaseORM
-from app.settings import db_settings
+from fastapi_template.database.models.base import BaseORM
+from fastapi_template.settings import db_settings
 
 
 engine = create_async_engine(

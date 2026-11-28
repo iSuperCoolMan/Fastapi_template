@@ -8,8 +8,8 @@ from fastapi.security import OAuth2PasswordBearer
 from jose import jwt, JWTError
 from starlette import status
 
-from app.api.schemas.tokens import TokenData
-from app.settings import TokenSettings
+from fastapi_template.api.schemas.tokens import TokenData
+from fastapi_template.settings import TokenSettings
 
 
 denylist = set()

@@ -6,7 +6,7 @@ from dataclasses import dataclass, field
 
 from fastapi_sso import SSOBase
 
-from app.utils.enums import SSOMethodName
+from fastapi_template.utils.enums import SSOMethodName
 from .base import BaseSettings
 from .uris import uris_settings
 

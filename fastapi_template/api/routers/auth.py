@@ -3,14 +3,14 @@ from typing import Annotated, Type, Callable, Any
 from fastapi import Depends, BackgroundTasks, HTTPException, status, Request, Body
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.api.core.jwt_token import create_token, oauth2_scheme, revoke_token
-from app.api.core.user import get_current_user, validate_user_data, get_user_by_email_token
-from app.api.routers.base import APIRouterCRUD
-from app.api.schemas.base import UpdateModel
-from app.api.schemas.tokens import Token, RefreshTokenData, AccessTokenData, TokenRole, EmailTokenData
-from app.settings import refresh_token_settings, access_token_settings, sso_settings
-from app.utils.enums import SSOMethodName
-from app.utils.field import Field
+from fastapi_template.api.core.jwt_token import create_token, oauth2_scheme, revoke_token
+from fastapi_template.api.core.user import get_current_user, validate_user_data, get_user_by_email_token
+from fastapi_template.api.routers.base import APIRouterCRUD
+from fastapi_template.api.schemas.base import UpdateModel
+from fastapi_template.api.schemas.tokens import Token, RefreshTokenData, AccessTokenData, TokenRole, EmailTokenData
+from fastapi_template.settings import refresh_token_settings, access_token_settings, sso_settings
+from fastapi_template.utils.enums import SSOMethodName
+from fastapi_template.utils.field import Field
 
 
 class AuthAPIRouterCRUD(APIRouterCRUD):

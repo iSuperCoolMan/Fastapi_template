@@ -4,8 +4,8 @@ from uuid import UUID
 
 from pydantic import Field, BaseModel
 
-from app.api.schemas.base import FilterModel
-from app.api.schemas.user import UserCreateGeneric, UserUpdateGeneric, UserGeneric
+from fastapi_template.api.schemas.base import FilterModel
+from fastapi_template.api.schemas.user import UserCreateGeneric, UserUpdateGeneric, UserGeneric
 from tests.test_app.enums import Role
 
 

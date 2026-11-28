@@ -5,10 +5,10 @@ from fastapi import HTTPException, status
 from fastapi.params import Depends, Body
 from pydantic import BaseModel
 
-from app.api.core.user import get_current_user, get_password_hash
-from app.database.crud.user import user_crud
-from app.database.models.user import UserORM
-from app.settings import access_token_settings
+from fastapi_template.api.core.user import get_current_user, get_password_hash
+from fastapi_template.database.crud.user import user_crud
+from fastapi_template.database.models.user import UserORM
+from fastapi_template.settings import access_token_settings
 from tests.test_app.db import get_db
 from tests.test_app.enums import Role
 from tests.test_app.schemas import User, ProfileCreatePayload

@@ -1,7 +1,7 @@
 from fastapi_mail import FastMail, MessageSchema, MessageType, ConnectionConfig
 
-from app.settings import uris_settings, email_settings, email_token_settings
-from app.api.schemas.tokens import Token
+from fastapi_template.settings import uris_settings, email_settings, email_token_settings
+from fastapi_template.api.schemas.tokens import Token
 
 
 mail_config = ConnectionConfig(

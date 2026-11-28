@@ -2,7 +2,7 @@ import pytest
 
 from fastapi import status
 
-from app.database.crud.user import user_crud
+from fastapi_template.database.crud.user import user_crud
 from tests.conftest import get_headers, get_user_data
 from tests.created import admin_to_create, student_to_create, student_filter, admin_to_update, \
     student_to_update, admin_new_password, student_new_password

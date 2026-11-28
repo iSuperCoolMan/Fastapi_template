@@ -1,16 +1,16 @@
 from pydantic import EmailStr
 
-from app.api.routers.auth import AuthAPIRouterCRUD
-from app.api.routers.base import APIRouterCRUD
+from fastapi_template.api.routers.auth import AuthAPIRouterCRUD
+from fastapi_template.api.routers.base import APIRouterCRUD
 from tests.test_app.db import get_db
 from tests.test_app.depends import require_owner, require_roles, require_profile_activity, hash_password, \
     create_profile_model
 from tests.test_app.enums import Role
 from tests.test_app.models import profile_crud
 from tests.test_app.schemas import ProfilePayload, ProfileUpdatePayload, ProfileFilterPayload, ProfileCreatePayload
-from app.utils.enums import SSOMethodName
-from app.utils.field import Field
-from app.utils.validated_strings import UsernameStr
+from fastapi_template.utils.enums import SSOMethodName
+from fastapi_template.utils.field import Field
+from fastapi_template.utils.validated_strings import UsernameStr
 
 
 user_router = AuthAPIRouterCRUD(ProfilePayload, profile_crud, get_db)

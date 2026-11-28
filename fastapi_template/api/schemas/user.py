@@ -3,9 +3,9 @@ from uuid import UUID
 
 from pydantic import EmailStr, ConfigDict, BaseModel
 
-from app.api.schemas.base import UpdateModel
-from app.utils.enums import SSOMethodName
-from app.utils.validated_strings import UsernameStr, PasswordStr
+from fastapi_template.api.schemas.base import UpdateModel
+from fastapi_template.utils.enums import SSOMethodName
+from fastapi_template.utils.validated_strings import UsernameStr, PasswordStr
 
 
 RoleT = TypeVar("RoleT")

@@ -5,7 +5,7 @@ from uuid import UUID
 
 from pydantic import BaseModel, EmailStr, Field
 
-from app.settings import access_token_settings, refresh_token_settings, email_token_settings, TokenSettings
+from fastapi_template.settings import access_token_settings, refresh_token_settings, email_token_settings, TokenSettings
 
 
 class TokenRole(StrEnum):

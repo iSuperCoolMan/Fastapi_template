@@ -4,9 +4,9 @@ from uuid import UUID
 from fastapi import APIRouter, Depends, status, Query, Body
 from pydantic import BaseModel
 
-from app.api.schemas.base import FilterModel, UpdateModel
-from app.database.crud.base import CRUD
-from app.utils.field import Field
+from fastapi_template.api.schemas.base import FilterModel, UpdateModel
+from fastapi_template.database.crud.base import CRUD
+from fastapi_template.utils.field import Field
 
 
 class APIRouterCRUD(APIRouter):

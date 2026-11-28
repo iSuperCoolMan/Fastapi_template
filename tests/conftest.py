@@ -5,8 +5,8 @@ import asyncio
 from httpx import AsyncClient, ASGITransport
 from sqlalchemy import text
 
-from app.api.core.user import get_password_hash
-from app.database.models.user import UserORM
+from fastapi_template.api.core.user import get_password_hash
+from fastapi_template.database.models.user import UserORM
 from tests.created import admin_to_create
 from tests.test_app.models import profile_crud, AdminORM, InstructorORM, StudentORM
 from tests.test_app.db import get_db

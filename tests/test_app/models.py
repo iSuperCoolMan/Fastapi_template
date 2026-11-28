@@ -3,8 +3,8 @@ from uuid import UUID
 from sqlalchemy import ForeignKey
 from sqlalchemy.orm import Mapped, mapped_column
 
-from app.database.crud.base import MultiBaseCRUD
-from app.database.models.user import UserORM
+from fastapi_template.database.crud.base import MultiBaseCRUD
+from fastapi_template.database.models.user import UserORM
 from tests.test_app.enums import Role
 
 

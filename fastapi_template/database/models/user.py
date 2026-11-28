@@ -3,9 +3,9 @@ import json
 from sqlalchemy import JSON
 from sqlalchemy.orm import Mapped, mapped_column
 
-from app.database.models.base import BaseORM
-from app.utils.validated_strings import UsernameStr
-from app.utils.enums import SSOMethodName
+from fastapi_template.database.models.base import BaseORM
+from fastapi_template.utils.validated_strings import UsernameStr
+from fastapi_template.utils.enums import SSOMethodName
 
 
 default_verified_services = {service.value: False for service in SSOMethodName}

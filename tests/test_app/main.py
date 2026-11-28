@@ -1,6 +1,6 @@
 from fastapi import FastAPI
 
-from app.settings import uris_settings
+from fastapi_template.settings import uris_settings
 from tests.test_app.routers import user_router
 
 

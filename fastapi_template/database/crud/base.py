@@ -7,7 +7,7 @@ from pydantic import BaseModel
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.database.models.base import BaseORM
+from fastapi_template.database.models.base import BaseORM
 
 
 TBaseORM = TypeVar("TBaseORM", bound=BaseORM)
