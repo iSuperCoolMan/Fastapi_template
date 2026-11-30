@@ -5,7 +5,7 @@ from fastapi import status
 from fastapi_template.database.crud.user import user_crud
 from tests.conftest import get_headers, get_user_data
 from tests.created import admin_to_create, student_to_create, student_filter, admin_to_update, \
-    student_to_update, admin_new_password, student_new_password
+    student_to_update, admin_new_password, student_new_password, student_to_create2, student_to_create3
 
 from tests.test_app.db import get_db
 
@@ -78,6 +78,19 @@ async def test_register_by_admin(client):
     assert response.json()["username"] == student_to_create.username
 
 
+async def test_register_many_by_admin(client):
+    headers = await get_headers(client, admin_to_update.username, admin_new_password)
+    payload = [student_to_create2.model_dump(mode="json"), student_to_create3.model_dump(mode="json")]
+
+    response = await client.post("/users/register", json=payload, headers=headers)
+
+    assert response.status_code == status.HTTP_201_CREATED
+    assert [
+        user for user in response.json()
+        if user["username"] == student_to_create2.username or user["username"] == student_to_create3.username
+    ]
+
+
 async def test_get_by_uuid(client):
     headers = await get_headers(client, admin_to_update.username, admin_new_password)
 
@@ -86,7 +99,7 @@ async def test_get_by_uuid(client):
 
         assert user
 
-        response = await client.get(f"/users/get_by/uuid/{user.uuid}", headers=headers)
+        response = await client.get(f"/users/get_by/uuid?uuids={user.uuid}", headers=headers)
 
         assert response.status_code == status.HTTP_200_OK
         assert response.json()["username"] == student_to_create.username

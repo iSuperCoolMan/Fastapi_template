@@ -7,8 +7,8 @@ from dataclasses import dataclass, field
 from fastapi_sso import SSOBase
 
 from fastapi_template.utils.enums import SSOMethodName
+from .uris import URISettings
 from .base import BaseSettings
-from .uris import uris_settings
 
 
 @dataclass
@@ -21,6 +21,7 @@ class SSOData:
 @dataclass
 class SSOSettings(BaseSettings):
     __sso_names: list[SSOMethodName]
+
     __sso_methods: dict[SSOMethodName: SSOData] = field(default_factory=dict)
 
 
@@ -29,6 +30,8 @@ class SSOSettings(BaseSettings):
 
 
     def __post_init__(self):
+        super().__post_init__()
+
         not_working_sso_names = []
 
         for sso_class_name in self.__sso_names:
@@ -73,7 +76,7 @@ class SSOSettings(BaseSettings):
             method = sso_class(
                 client_id=os.environ[id_path],
                 client_secret=os.environ[secret_path],
-                redirect_uri=f"{uris_settings.BASE_URI}auth/sso/callback/{name_lower}",
+                redirect_uri=f"{URISettings.get_instance().BASE_URI}auth/sso/callback/{name_lower}",
                 allow_insecure_http=True
             )
         except KeyError:
@@ -96,6 +99,3 @@ class SSOSettings(BaseSettings):
             return self.__sso_methods[name]
         else:
             raise ValueError
-
-
-sso_settings = SSOSettings(SSOMethodName.google, SSOMethodName.facebook)

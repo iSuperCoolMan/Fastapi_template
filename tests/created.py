@@ -31,6 +31,30 @@ student_to_create = StudentCreate(
     advisor_uuid=uuid4()
 )
 
+student_to_create2 = StudentCreate(
+    first_name="student2",
+    last_name="student2",
+    username="student2",
+    email="student2@test.com",
+    password="testtesttest",
+    role=Role.student.value,
+    student_number=2,
+    enrollment_year=2026,
+    advisor_uuid=uuid4()
+)
+
+student_to_create3 = StudentCreate(
+    first_name="student3",
+    last_name="student3",
+    username="student3",
+    email="student3@test.com",
+    password="testtesttest",
+    role=Role.student.value,
+    student_number=3,
+    enrollment_year=2026,
+    advisor_uuid=uuid4()
+)
+
 student_filter = StudentFilter(
     role=Role.student.value,
     username=student_to_create.username
@@ -39,6 +63,6 @@ student_filter = StudentFilter(
 student_new_password = "new_password"
 
 student_to_update = StudentUpdate(
-    username="student2",
-    email="student2@test.com"
+    username="student1",
+    email="student1@test.com"
 )

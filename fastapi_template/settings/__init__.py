@@ -5,8 +5,8 @@ load_dotenv()
 
 
 from .database   import *
-from .auth_token import *
 from .sso        import *
+from .tokens     import *
 from .uris       import *
 from .email      import *
 

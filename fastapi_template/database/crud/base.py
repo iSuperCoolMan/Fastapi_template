@@ -26,7 +26,7 @@ class CRUD(ABC):
     async def get_all(self, db: AsyncSession) -> list[TBaseORM]: pass
 
     @abstractmethod
-    async def get_by_uuid(self, db: AsyncSession, uuid: UUID) -> TBaseORM | None: pass
+    async def get_by_uuid(self, db: AsyncSession, *uuids: UUID) -> TBaseORM | None: pass
 
     @abstractmethod
     async def get_filtered(
@@ -111,8 +111,16 @@ class BaseCRUD(CRUD, Generic[TBaseORM]):
         return result.scalars().all()
 
 
-    async def get_by_uuid(self, db: AsyncSession, uuid: UUID) -> TBaseORM | None:
-        return await db.get(self.model, uuid)
+    async def get_by_uuid(self, db: AsyncSession, *uuids: UUID) -> TBaseORM | None:
+        instancies = []
+
+        for uuid in uuids:
+            instancies.append(await db.get(self.model, uuid))
+
+        if len(instancies) > 1:
+            return instancies
+        else:
+            return instancies[0]
 
 
     async def get_filtered(
@@ -225,10 +233,10 @@ class MultiBaseCRUD(CRUD):
     polymorph_field: str
 
 
-    def __init__(self, polymorph_field: str, type_map: dict[StrEnum: BaseORM]):
+    def __init__(self, polymorph_field: str, field_to_orm_map: dict[StrEnum: BaseORM]):
         self.polymorph_field = polymorph_field
 
-        self._cruds_map = {key: BaseCRUD(value) for key, value in type_map.items()}
+        self._cruds_map = {key: BaseCRUD(value) for key, value in field_to_orm_map.items()}
 
 
     async def create(
@@ -237,9 +245,14 @@ class MultiBaseCRUD(CRUD):
             *to_create: BaseModel,
             commit: bool = False
     ) -> TBaseORM | list[TBaseORM]:
+        print(f"---{to_create}---\n")
+
         crud_map: dict[BaseCRUD[TBaseORM]: list[BaseModel]] = {crud: [] for crud in self._cruds_map.values()}
 
+        print(f"---{crud_map}---\n")
+
         for data in to_create:
+            print(f"---{data}---\n")
             polymorph_field = getattr(data, self.polymorph_field)
             crud = self._cruds_map.get(polymorph_field)
             crud_map[crud].append(data)
@@ -280,9 +293,9 @@ class MultiBaseCRUD(CRUD):
         return instancies
 
 
-    async def get_by_uuid(self, db: AsyncSession, uuid: UUID) -> TBaseORM | None:
+    async def get_by_uuid(self, db: AsyncSession, *uuids: UUID) -> TBaseORM | None:
         for crud in self._cruds_map.values():
-            instance = await crud.get_by_uuid(db, uuid)
+            instance = await crud.get_by_uuid(db, *uuids)
 
             if instance:
                 return instance

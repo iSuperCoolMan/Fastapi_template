@@ -14,6 +14,3 @@ class URISettings(BaseSettings):
     @property
     def BASE_URI(self):
         return self.START_URI + self.PREFIX
-
-
-uris_settings = URISettings(START_URI="http://localhost:8000", PREFIX="/api/v1")

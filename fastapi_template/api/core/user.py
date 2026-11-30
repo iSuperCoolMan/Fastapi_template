@@ -8,7 +8,7 @@ from fastapi.security import OAuth2PasswordRequestForm
 from fastapi_template.api.core.jwt_token import decode_token, oauth2_scheme
 from fastapi_template.database.crud.base import BaseCRUD
 from fastapi_template.database.models.user import UserORM
-from fastapi_template.settings import TokenSettings, email_token_settings
+from fastapi_template.settings import TokenSettings
 
 
 def get_password_hash(password: str) -> str:

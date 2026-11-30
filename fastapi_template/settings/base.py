@@ -1,7 +1,7 @@
 import os
 
 from dataclasses import dataclass, fields
-from typing import Any
+from typing import Any, Self, ClassVar
 
 
 class EnvField:
@@ -14,6 +14,9 @@ class EnvField:
 
 @dataclass
 class BaseSettings:
+    _instance: ClassVar[Self | None] = None
+
+
     def __post_init__(self):
         null_names = []
         null_env_names = []
@@ -43,9 +46,11 @@ class BaseSettings:
 
             raise ValueError(error_message)
 
+        self.__class__._instance = self
 
-@dataclass
-class TokenSettings(BaseSettings):
-    SECRET_KEY: str
-    ALGORITHM: str
-    EXPIRE_MINUTES: int
+    @classmethod
+    def get_instance(cls) -> Self:
+        if cls._instance is None:
+            raise ValueError(f"create instance of {cls.__name__}")
+
+        return cls._instance

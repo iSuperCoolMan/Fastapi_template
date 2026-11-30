@@ -5,7 +5,7 @@ from uuid import UUID
 
 from pydantic import BaseModel, EmailStr, Field
 
-from fastapi_template.settings import access_token_settings, refresh_token_settings, email_token_settings, TokenSettings
+from fastapi_template.settings import TokenSettings, EmailTokenSettings, AccessTokenSettings, RefreshTokenSettings
 
 
 class TokenRole(StrEnum):
@@ -22,20 +22,29 @@ class TokenData(BaseModel):
 
 class EmailTokenData(TokenData):
     sub: EmailStr
-    expire: datetime = Field(default=datetime.now() + timedelta(minutes=email_token_settings.EXPIRE_MINUTES))
-    settings: TokenSettings = email_token_settings
+    expire: datetime = Field(
+        default=datetime.now() + timedelta(minutes=EmailTokenSettings.get_instance().EXPIRE_MINUTES)
+    )
+
+    settings: TokenSettings = EmailTokenSettings.get_instance()
 
 
 class AccessTokenData(TokenData):
     sub: UUID
-    expire: datetime = Field(default=datetime.now() + timedelta(minutes=access_token_settings.EXPIRE_MINUTES))
-    settings: TokenSettings = access_token_settings
+    expire: datetime = Field(
+        default=datetime.now() + timedelta(minutes=AccessTokenSettings.get_instance().EXPIRE_MINUTES)
+    )
+
+    settings: TokenSettings = AccessTokenSettings.get_instance()
 
 
 class RefreshTokenData(TokenData):
     sub: UUID
-    expire: datetime = Field(default=datetime.now() + timedelta(minutes=refresh_token_settings.EXPIRE_MINUTES))
-    settings: TokenSettings = refresh_token_settings
+    expire: datetime = Field(
+        default=datetime.now() + timedelta(minutes=RefreshTokenSettings.get_instance().EXPIRE_MINUTES)
+    )
+
+    settings: TokenSettings = RefreshTokenSettings.get_instance()
 
 
 class Token(BaseModel):

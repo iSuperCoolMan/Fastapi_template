@@ -51,11 +51,10 @@ class APIRouterCRUD(APIRouter):
             name=endpoint_name
         )
         async def create(
-                data: model = value_parameter,
+                data: list[model] = value_parameter,
                 db = Depends(self.db_dependency)
         ):
-            x = await self.crud.create(db, data, commit=True)
-            return x
+            return await self.crud.create(db, *data, commit=True)
 
 
     def to_read_all(
@@ -90,14 +89,14 @@ class APIRouterCRUD(APIRouter):
 
 
         @self.get(
-            path + "/{uuid}",
+            path,
             response_model=self.response_model,
             status_code=status.HTTP_200_OK,
             dependencies=dependencies,
             name=endpoint_name
         )
-        async def get_by_uuid(uuid: UUID, db = Depends(self.db_dependency)):
-            return await self.crud.get_by_uuid(db, uuid)
+        async def get_by_uuid(uuids: list[UUID] = Query(), db = Depends(self.db_dependency)):
+            return await self.crud.get_by_uuid(db, *uuids)
 
 
     def to_read_filtered(

@@ -8,7 +8,7 @@ from fastapi_template.api.core.user import get_current_user, validate_user_data,
 from fastapi_template.api.routers.base import APIRouterCRUD
 from fastapi_template.api.schemas.base import UpdateModel
 from fastapi_template.api.schemas.tokens import Token, RefreshTokenData, AccessTokenData, TokenRole, EmailTokenData
-from fastapi_template.settings import refresh_token_settings, access_token_settings, sso_settings
+from fastapi_template.settings import RefreshTokenSettings, AccessTokenSettings, SSOSettings
 from fastapi_template.utils.enums import SSOMethodName
 from fastapi_template.utils.field import Field
 
@@ -38,7 +38,7 @@ class AuthAPIRouterCRUD(APIRouterCRUD):
                 user = Depends(get_current_user(
                     user_crud=self.crud,
                     db_dependency=self.db_dependency,
-                    token_settings=refresh_token_settings
+                    token_settings=RefreshTokenSettings.get_instance()
                 ))
         ):
             refresh_token = create_token(RefreshTokenData(sub=user.uuid))
@@ -69,7 +69,7 @@ class AuthAPIRouterCRUD(APIRouterCRUD):
                 user = Depends(get_current_user(
                     user_crud=self.crud,
                     db_dependency=self.db_dependency,
-                    token_settings=access_token_settings
+                    token_settings=AccessTokenSettings.get_instance()
                 ))
         ):
             return user
@@ -102,7 +102,7 @@ class AuthAPIRouterCRUD(APIRouterCRUD):
                 user = Depends(get_current_user(
                     user_crud=self.crud,
                     db_dependency=self.db_dependency,
-                    token_settings=access_token_settings
+                    token_settings=AccessTokenSettings.get_instance()
                 ))
         ):
             return await self.crud.update_by_model(
@@ -141,7 +141,7 @@ class AuthAPIRouterCRUD(APIRouterCRUD):
                 user = Depends(get_current_user(
                     user_crud=self.crud,
                     db_dependency=self.db_dependency,
-                    token_settings=access_token_settings
+                    token_settings=AccessTokenSettings.get_instance()
                 ))
         ):
             return await self.crud.update_by_field(
@@ -160,7 +160,7 @@ class AuthAPIRouterCRUD(APIRouterCRUD):
                 user = Depends(get_current_user(
                     user_crud=self.crud,
                     db_dependency=self.db_dependency,
-                    token_settings=access_token_settings
+                    token_settings=AccessTokenSettings.get_instance()
                 ))
         ):
             token = create_token(EmailTokenData(sub=user.email))
@@ -192,7 +192,7 @@ class AuthAPIRouterCRUD(APIRouterCRUD):
     def to_sso(self, sso_name: SSOMethodName):
         @self.get(f"/login/{sso_name}")
         async def login():
-            sso_data = sso_settings.get_sso_data_by_name(sso_name)
+            sso_data = SSOSettings.get_instance().get_sso_data_by_name(sso_name)
 
             async with sso_data.method:
                 return await sso_data.method.get_login_redirect(params=sso_data.params)
@@ -200,7 +200,7 @@ class AuthAPIRouterCRUD(APIRouterCRUD):
 
         @self.api_route(f"/callback/{sso_name}", methods=["GET", "POST"])
         async def callback(request: Request):
-            sso_data = sso_settings.get_sso_data_by_name(sso_name)
+            sso_data = SSOSettings.get_instance().get_sso_data_by_name(sso_name)
 
             async with sso_data.method:
                 user = await sso_data.method.verify_and_process(request)

@@ -14,6 +14,3 @@ class DBSettings(BaseSettings):
     @property
     def URL(self):
         return self.TYPE + ":///" + self.DIRECTORY
-
-
-db_settings = DBSettings(TYPE="sqlite+aiosqlite", DIRECTORY="tests/database.db")
